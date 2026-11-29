@@ -166,7 +166,9 @@ with nothing known about it has an empty list. A 2 x 4 plate:
   "license": "CC BY-SA 4.0. Made from the LDCad Shadow Library ...",
   "connectors": [
     { "kind": "cyl", "gender": "M", "caps": "A", "secs": [["R", 6, 4]], "pos": [-30, 0, -10], "grid": [4, 2, 20, 20] },
-    { "kind": "cyl", "gender": "F", "caps": "B", "secs": [["R", 6, 4]], "pos": [-30, 8, -10], "grid": [4, 2, 20, 20] }
+    { "kind": "cyl", "gender": "F", "caps": "B", "secs": [["R", 6, 4]], "pos": [-30, 8, -10], "grid": [4, 2, 20, 20] },
+    { "kind": "cyl", "gender": "F", "caps": "A", "secs": [["R", 6, 4]], "pos": [-20, 4, 0], "grid": [3, 1, 20, 0],
+      "ori": [1, 0, 0, 0, -1, 0, 0, 0, -1], "tube": true }
   ]
 }
 ```
@@ -200,7 +202,20 @@ with nothing known about it has an empty list. A 2 x 4 plate:
   is `[["R", 6, 4]]`; the hole in a Technic beam is
   `[["R", 8, 2], ["R", 6, 16], ["R", 8, 2]]`.
 - **`caps`** says which ends of a cylinder are closed: `none`, `A` (the end at
-  `pos`), `B` (the far end) or `two`.
+  `pos`), `B` (the far end) or `two`. For a hole this is what says where it
+  is entered, and it is not always at `pos`: the ordinary holes above are
+  closed at `B` and open at `pos`, on the underside of the plate; the third
+  line is written from its closed end, 4 below the top, and opens at the far
+  end, `pos` and four along the way it runs, which is the underside again. A
+  hole with `none` is entered from either end.
+- **`tube`** marks the hole inside a tube under a part: the three tubes
+  between the eight holes of the plate above. A stud fits in one, and the
+  part then sits half a stud off, in both directions, from where its
+  ordinary holes would put it. Such a hole has the shape of any other hole
+  for a stud, so the mark is the only way to tell the two apart: to prefer
+  the ordinary holes, or to leave the tubes out. A tube that the part has an
+  ordinary hole for, opening at the same place, is written once, as that
+  hole.
 - **`slide`** marks a connection the parts can slide along; **`group`**, where
   a connector has one, limits it to others of the same group; **`extra`** holds
   properties this tool does not know, as the shadow library wrote them
@@ -212,16 +227,18 @@ with nothing known about it has an empty list. A 2 x 4 plate:
   clips and the rest keep the turn they were given.
 
 Two parts join where a male and a female connector of matching shape are at
-the same place, on the same axis. A brick sits on another when the `pos` of
-its holes is at the `pos` of the other's studs. The files say where the
+the same place, on the same axis. A brick sits on another when the open end
+of its holes is at the `pos` of the other's studs. The files say where the
 connectors are; what fits what, how much play there is, and whether the
 parts then pass through each other, is for the program that uses them.
 
-Coverage follows the shadow library. In the 2026-11 library 18,141 of 24,043
+Coverage follows the shadow library. In the 2026-11 library 18,404 of 24,043
 parts have at least one connector (every plate, 96% of bricks, 85% of
 Technic). A part the shadow library has no file for still has the studs its
-primitives give it, but not the holes underneath, which are written part by
-part.
+primitives give it, and the tubes under it, but not the ordinary holes
+underneath, which are written part by part. The tubes are not from the
+shadow library, which has them switched off; they are an addition of this
+project's, 25,738 of them in 4,142 parts.
 
 ## The reports
 
@@ -263,7 +280,8 @@ Two files describe a run and are not needed to use the data.
   The attribution is written into every part file.
 - `connectors/` and `connectors-manifest.json` are also derived from the
   [LDCad Shadow Library](https://github.com/RolandMelkert/LDCadShadowLibrary)
-  by Roland Melkert and its contributors, and are under
+  by Roland Melkert and its contributors, with a few lines added to it in
+  [ldrawjs-utils](https://github.com/ldrawjs/ldrawjs-utils), and are under
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): anything
   made from them has to be shared under the same licence. Each file that has
   connectors says so.

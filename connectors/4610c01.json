@@ -1,1 +1,1 @@
-{"connectors":[],"part":"4610c01"}
+{"connectors":[{"caps":"A","gender":"F","kind":"cyl","ori":[1,0,0,0,-1,0,0,0,-1],"pos":[0,-15,-10],"secs":[["R",6,15]],"tube":true},{"caps":"A","gender":"F","kind":"cyl","ori":[1,0,0,0,-1,0,0,0,-1],"pos":[0,-21.5,10],"secs":[["R",6,21.5]],"tube":true}],"license":"CC BY-SA 4.0. Made from the LDCad Shadow Library (https://github.com/RolandMelkert/LDCadShadowLibrary), with additions by ldrawjs (https://github.com/ldrawjs/ldrawjs-utils), and the LDraw parts library (https://www.ldraw.org).","part":"4610c01"}
