@@ -263,8 +263,9 @@ Two files describe a run and are not needed to use the data.
 | `generator`, `sources`, `license` | What made the files, from what, and the licence they are under. |
 | `libraryUpdate`, `shadowCommit` | The LDraw release, and the commit of the shadow library. |
 | `units`, `upAxis` | `"LDU"` and `"-Y"`: the space the connector files are in. |
-| `counts` | `parts` (files written), `withConnectors`, `withoutConnectors`, `moved` (renamed parts, which have no file), `connectors` (lines), `places` (what the lines stand for once their grids are counted out) and `placesByKind`. |
+| `counts` | `parts` (files written), `withConnectors`, `withoutConnectors`, `moved` (renamed parts, which have no file), `connectors` (lines), `places` (what the lines stand for once their grids are counted out), `placesByKind`, and `tubeHoles` (how many of the places are holes inside tubes). |
 | `shadowFiles` | `all`, `used`, and the list of those `unused`: shadow files for parts the LDraw library no longer has. |
+| `additions` | The files that `part-connectors/additions/` had lines for. |
 | `problems.failed` | Parts whose file could not be written, by id. |
 | `problems.unresolvedIncludes` | By file: the `SNAP_INCL` references that name no shadow file. |
 | `problems.unreadableLines` | By file (`shadow/...` or `ldraw/...`): the shadow lines that could not be read, with line numbers. |
